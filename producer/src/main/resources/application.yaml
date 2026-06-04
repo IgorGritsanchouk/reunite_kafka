@@ -1,0 +1,41 @@
+spring:
+  application:
+    name: producer
+  cloud:
+    function:
+      definition: sendRiderLocation;sendRiderStatus
+    stream:
+      function:
+        definition: sendRiderLocation;sendRiderStatus
+      bindings:
+        sendRiderLocation-out-0:
+          destination: reunite-topic-new
+          content-type: application/json
+        sendRiderStatus-out-0:
+          destination: rider-status-topic
+          content-type: text/plain
+      poller:
+        fixed-delay: 5000        #1000  one sec interval
+      kafka:
+        binder:
+          brokers: localhost:9092
+
+#  // old settings without spring cloud streams
+
+#  kafka:
+#    producer:
+#      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+#      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+#      properties:
+#        spring.json.add.type.headers: false
+#      bootstrap-servers: localhost:9092
+#
+#  cloud:
+#    function:
+#      definition: uppercase
+#    function.web.path: /uppercase
+
+logging:
+  level:
+    root: INFO
+    com.reunite: DEBUG

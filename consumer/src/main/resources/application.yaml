@@ -1,0 +1,35 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: consumer
+  cloud:
+    function:
+      definition: processRiderLocation;processRiderStatus
+    stream:
+      function:
+        definition: processRiderLocation;processRiderStatus
+      bindings:
+        processRiderLocation-in-0:
+          destination: reunite-topic-new
+          group: reunite-group
+        processRiderStatus-in-0:
+          destination: rider-status-topic
+          #group: rider-group
+    kafka:
+      binder:
+        brokers: localhost:9092
+
+#  kafka:
+#    consumer:
+#      #group-id: reunite-group
+#      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+#      value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+#      properties:
+#        spring.deserializer.value.delegate.class: org.springframework.kafka.support.serializer.JsonDeserializer
+#        spring.json.trusted.packages: "*"
+#        spring.json.value.default.type: com.reunite.consumer.model.RiderLocation
+#      bootstrap-servers: localhost:9092
+
+
